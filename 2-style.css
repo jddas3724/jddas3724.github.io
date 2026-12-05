@@ -1,0 +1,143 @@
+html, body { margin: 0; min-height: 100%; background: #170e20; }
+:root { --ds-font-display: Georgia, "Times New Roman", serif; --ds-font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+.najat-root {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: linear-gradient(168deg, #170e20 0%, #2a1230 55%, #3d1737 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 26px;
+    box-shadow: inset 0 0 120px rgba(244, 178, 196, 0.06);
+}
+
+.najat-floaters { position: absolute; inset: 0; pointer-events: none; }
+
+.najat-heart {
+    position: absolute;
+    bottom: -8%;
+    color: #f2a9be;
+    opacity: 0;
+    animation-name: najat-rise;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    text-shadow: 0 0 14px rgba(242, 169, 190, 0.55);
+}
+
+@keyframes najat-rise {
+    0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+    12% { opacity: 0.85; }
+    85% { opacity: 0.5; }
+    100% { transform: translateY(-118%) translateX(var(--najat-drift, 12px)) scale(1.05); opacity: 0; }
+}
+
+.najat-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff0f4;
+    animation: najat-twinkle 3.4s ease-in-out infinite;
+}
+
+@keyframes najat-twinkle {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.9; }
+}
+
+.najat-screen {
+    position: relative;
+    max-width: 560px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+}
+
+.najat-fade { animation: najat-in 900ms ease both; }
+
+@keyframes najat-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.najat-eyebrow {
+    margin: 0;
+    font-family: var(--ds-font-text);
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #d894ac;
+}
+
+.najat-hero {
+    margin: 0;
+    font-family: var(--ds-font-display);
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: #fbeef1;
+}
+
+.najat-note, .najat-reason, .najat-closing {
+    margin: 0;
+    font-family: var(--ds-font-display);
+    font-weight: 400;
+    color: #f7e3ea;
+    text-wrap: balance;
+}
+
+.najat-note { font-size: 21px; line-height: 1.65; }
+.najat-reason { font-size: 24px; line-height: 1.5; }
+.najat-closing { font-size: 24px; line-height: 1.6; }
+
+.najat-sign { margin: 0; font-size: 26px; }
+
+.najat-button {
+    font-family: var(--ds-font-text);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #2a1230;
+    background: linear-gradient(180deg, #f6c3d1, #ec9fb8);
+    border: none;
+    border-radius: 999px;
+    padding: 14px 30px;
+    min-height: 48px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(236, 159, 184, 0.35);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.najat-button:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(236, 159, 184, 0.45); }
+.najat-button:active { transform: translateY(0); }
+.najat-button:focus-visible { outline: 2px solid #f6c3d1; outline-offset: 3px; }
+
+.najat-progress { display: flex; gap: 10px; }
+
+.najat-dot { font-size: 13px; opacity: 0.22; filter: grayscale(1); }
+.najat-dot.is-on { opacity: 1; filter: none; }
+
+@media (min-width: 768px) {
+    .najat-root { padding: 64px 48px; }
+    .najat-hero { font-size: 42px; }
+    .najat-note { font-size: 24px; }
+    .najat-reason { font-size: 27px; }
+    .najat-closing { font-size: 27px; }
+}
+
+.najat-photo { margin: 0; padding: 8px; border-radius: 22px; background: linear-gradient(160deg, #f6c3d1, #c98aa8); box-shadow: 0 10px 40px rgba(236,159,184,0.25); width: min(100%, 360px); }
+.najat-photo img { display: block; width: 100%; height: auto; border-radius: 15px; }
+.najat-sign { font-family: var(--ds-font-display); font-style: italic; color: #f6c3d1; }
+.najat-music { position: absolute; top: 14px; right: 14px; z-index: 3; font-family: var(--ds-font-text); font-size: 13px; color: #f7e3ea; background: rgba(255,255,255,0.08); border: 1px solid rgba(246,195,209,0.35); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+
+.najat-song { font-family: var(--ds-font-text); font-size: 14px; color: #f6c3d1; text-decoration: underline; text-underline-offset: 4px; }
+
+.najat-credit { margin: 0; font-family: var(--ds-font-text); font-size: 12px; color: rgba(247,227,234,0.55); }
+
+.najat-screen[hidden] { display: none; }
+.najat-music[hidden] { display: none; }
+.najat-music { position: fixed; }
